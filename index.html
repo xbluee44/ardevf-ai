@@ -34,6 +34,7 @@ body{
   min-height:100vh; overflow-x:hidden;
   transition:background .4s, color .4s;
   line-height:1.5;
+  padding-bottom:72px; /* ruang untuk bottom nav */
 }
 
 /* ============================================================
@@ -54,9 +55,9 @@ body{
 body.no-orbs .orb{display:none}
 
 /* ============================================================
-   NAVBAR — lebih rapi & modern
+   TOP BRAND BAR (tanpa nav links)
    ============================================================ */
-.navbar{
+.topbar{
   position:sticky; top:0; z-index:50;
   display:flex; align-items:center; justify-content:space-between;
   padding:10px 20px;
@@ -64,8 +65,7 @@ body.no-orbs .orb{display:none}
   backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
   border-bottom:var(--border-width) solid var(--border);
   transition:background .4s;
-  flex-wrap:wrap; gap:8px;
-  min-height:64px;
+  min-height:56px;
 }
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;cursor:pointer;flex-shrink:0}
 .logo{width:36px;height:36px;flex-shrink:0}
@@ -74,15 +74,6 @@ body.no-orbs .orb{display:none}
   -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
 }
-.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.nav-link{
-  padding:7px 12px;border-radius:999px;border:var(--border-width) solid var(--border);
-  background:var(--card);color:var(--text);font-family:inherit;font-size:.78rem;
-  cursor:pointer;transition:all .2s;font-weight:500;white-space:nowrap;
-  letter-spacing:.2px;
-}
-.nav-link:hover{background:color-mix(in srgb,var(--accent1) 25%, transparent);border-color:var(--accent1);transform:translateY(-1px)}
-.nav-link.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));border:none;color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent1) 35%,transparent)}
 .settings-btn{
   background:var(--card); border:var(--border-width) solid var(--border);
   color:inherit; font-size:1rem; width:38px; height:38px;
@@ -90,6 +81,41 @@ body.no-orbs .orb{display:none}
   transition:transform .2s;flex-shrink:0;
 }
 .settings-btn:hover{transform:rotate(45deg);background:color-mix(in srgb,var(--accent1) 20%,transparent)}
+
+/* ============================================================
+   BOTTOM NAVIGATION
+   ============================================================ */
+.bottom-nav{
+  position:fixed; bottom:0; left:0; right:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-around;
+  padding:6px 8px;
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-top:var(--border-width) solid var(--border);
+  box-shadow:0 -4px 24px rgba(0,0,0,.3);
+  gap:2px;
+}
+.bottom-nav .nav-link{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px;
+  padding:6px 4px; border-radius:12px;
+  border:none; background:transparent;
+  color:var(--muted); font-family:inherit; font-size:.68rem; font-weight:600;
+  cursor:pointer; transition:all .2s;
+  white-space:nowrap;
+  min-width:0;
+}
+.bottom-nav .nav-link .nav-icon{font-size:1.1rem;line-height:1}
+.bottom-nav .nav-link:hover{color:var(--text);background:color-mix(in srgb,var(--accent1) 15%,transparent)}
+.bottom-nav .nav-link.active{
+  color:var(--text);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent1) 30%,transparent),color-mix(in srgb,var(--accent2) 30%,transparent));
+  box-shadow:0 4px 14px color-mix(in srgb,var(--accent1) 30%,transparent);
+}
+@media(max-width:520px){
+  .bottom-nav .nav-link{font-size:.6rem;padding:5px 2px}
+  .bottom-nav .nav-link .nav-icon{font-size:1rem}
+}
 
 /* ============================================================
    LAYOUT
@@ -115,7 +141,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px}
 .hero p{color:var(--muted);max-width:520px;margin:0 auto;font-size:.98rem}
 
 /* ============================================================
-   CARD — lebih rapi
+   CARD
    ============================================================ */
 .card{
   background:var(--card);
@@ -129,7 +155,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px}
 .downloader{margin-bottom:24px}
 
 /* ============================================================
-   INPUT & BUTTONS — lebih proporsional
+   INPUT & BUTTONS
    ============================================================ */
 .input-group{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
 input[type=text],input[type=url]{
@@ -198,7 +224,6 @@ input::placeholder{color:var(--muted)}
 .search-row{display:flex;gap:10px;flex-wrap:wrap}
 .search-results{display:grid;gap:12px;margin-top:18px}
 
-/* --- TikTok search item --- */
 .video-item{
   display:flex;gap:12px;padding:10px;border-radius:14px;
   background:var(--card);
@@ -240,7 +265,6 @@ input::placeholder{color:var(--muted)}
 }
 .video-item:hover .vi-arrow{opacity:1;transform:translateX(4px)}
 
-/* --- YouTube search item --- */
 .yt-item{
   display:flex;gap:12px;padding:10px;border-radius:14px;
   background:var(--card);
@@ -284,7 +308,7 @@ input::placeholder{color:var(--muted)}
 .yt-item:hover .vi-arrow{opacity:1;transform:translateX(4px)}
 
 /* ============================================================
-   SPOTIFY — layout keren & rapi
+   SPOTIFY
    ============================================================ */
 .spotify-section{margin-bottom:24px}
 .sp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;margin-bottom:16px}
@@ -300,14 +324,11 @@ input::placeholder{color:var(--muted)}
   font-size:.7rem;padding:1px 7px;border-radius:999px;
   background:rgba(255,255,255,.15);font-weight:700;
 }
-
 .sp-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
   gap:14px;
 }
-
-/* Kartu Spotify */
 .sp-card{
   border-radius:14px;padding:12px;
   background:var(--card);
@@ -356,20 +377,63 @@ input::placeholder{color:var(--muted)}
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;
   overflow:hidden;word-break:break-word;
 }
+.sp-card-actions{
+  display:flex;gap:6px;margin-top:2px;position:relative;z-index:1;
+}
+.sp-card-play{
+  flex:1;
+  padding:7px 10px;border-radius:9px;border:none;
+  background:linear-gradient(135deg,var(--accent3),var(--accent1));
+  color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;
+  cursor:pointer;transition:transform .2s;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.sp-card-play:hover{transform:translateY(-2px)}
 .sp-card-dl{
-  margin-top:2px;
+  flex:1;
   padding:7px 10px;border-radius:9px;border:none;
   background:linear-gradient(135deg,var(--accent1),var(--accent2));
   color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;
   cursor:pointer;transition:transform .2s;
   display:flex;align-items:center;justify-content:center;gap:5px;
-  position:relative;z-index:1;
 }
 .sp-card-dl:hover{transform:translateY(-2px)}
-.sp-card-dl:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.sp-card-dl:disabled,.sp-card-play:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Spotify mini player */
+.sp-player{
+  display:none;
+  margin-top:18px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:color-mix(in srgb,var(--bg2) 80%,transparent);
+  border:var(--border-width) solid var(--border);
+  align-items:center;gap:12px;
+  animation:fadeIn .3s ease;
+}
+.sp-player.active{display:flex}
+.sp-player-cover{
+  width:56px;height:56px;border-radius:10px;overflow:hidden;flex-shrink:0;
+  background:var(--bg2);border:var(--border-width) solid var(--border);
+}
+.sp-player-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-player-info{flex:1;min-width:0}
+.sp-player-title{font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-player-artist{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-player-audio{
+  flex:1;max-width:400px;
+}
+.sp-player-audio audio{width:100%;height:36px}
+.sp-player-close{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--card);border:var(--border-width) solid var(--border);
+  color:var(--text);cursor:pointer;font-size:.9rem;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.sp-player-close:hover{background:color-mix(in srgb,var(--accent1) 25%,transparent)}
 
 /* ============================================================
-   PORTFOLIO — lebih rapi
+   PORTFOLIO
    ============================================================ */
 .portfolio-page .hero{padding:64px 0 36px}
 .portfolio-grid{
@@ -408,21 +472,30 @@ input::placeholder{color:var(--muted)}
 }
 
 /* ============================================================
-   AI CHAT — lebih rapi & modern
+   AI CHAT — FULL SCREEN
    ============================================================ */
+#page-aichat{
+  /* full screen chat */
+  position:fixed;
+  top:56px; /* tinggi topbar */
+  left:0; right:0;
+  bottom:72px; /* tinggi bottom nav */
+  overflow:hidden;
+  z-index:10;
+  display:none;
+}
+#page-aichat.active{display:block}
 .chat-wrapper{
   display:flex;flex-direction:column;
-  height:calc(100vh - 240px);
-  min-height:440px;
-  max-height:680px;
-  margin-bottom:40px;
+  height:100%;
+  max-width:1100px;margin:0 auto;
+  padding:0 20px;
 }
 .chat-header{
   display:flex;align-items:center;gap:12px;
-  padding:14px 18px;
+  padding:12px 0;
   border-bottom:var(--border-width) solid var(--border);
-  background:color-mix(in srgb,var(--bg2) 50%,transparent);
-  border-radius:var(--radius) var(--radius) 0 0;
+  flex-shrink:0;
 }
 .chat-avatar{
   width:38px;height:38px;border-radius:50%;
@@ -443,9 +516,8 @@ input::placeholder{color:var(--muted)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .chat-body{
   flex:1;overflow-y:auto;
-  padding:18px;
+  padding:18px 0;
   display:flex;flex-direction:column;gap:12px;
-  background:color-mix(in srgb,var(--bg2) 40%,transparent);
 }
 .chat-body::-webkit-scrollbar{width:6px}
 .chat-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -458,7 +530,7 @@ input::placeholder{color:var(--muted)}
 .chat-msg .bubble{
   padding:10px 14px;border-radius:14px;
   font-size:.88rem;line-height:1.5;
-  word-break:break-word;white-space:pre-wrap;
+  word-break:break-word;
 }
 .chat-msg.ai .bubble{
   background:var(--card);
@@ -482,6 +554,44 @@ input::placeholder{color:var(--muted)}
 .chat-msg .bubble img,.chat-msg .bubble video{
   max-width:200px;max-height:200px;border-radius:10px;display:block;margin-top:6px;
 }
+
+/* Kode block di chat */
+.code-block{
+  margin:8px 0;
+  border-radius:10px;
+  overflow:hidden;
+  background:#0d0d18;
+  border:1px solid var(--border);
+  font-family:var(--font-alt);
+  font-size:.8rem;
+}
+.code-block-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 12px;
+  background:rgba(255,255,255,.04);
+  border-bottom:1px solid var(--border);
+  font-size:.7rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.5px;
+  font-weight:600;
+}
+.code-block-copy{
+  padding:3px 10px;border-radius:6px;border:none;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  color:#fff;font-family:inherit;font-size:.68rem;font-weight:700;
+  cursor:pointer;transition:transform .2s;
+}
+.code-block-copy:hover{transform:translateY(-1px)}
+.code-block pre{
+  padding:12px;
+  overflow-x:auto;
+  color:#e2e8f0;
+  margin:0;
+  white-space:pre;
+  line-height:1.5;
+}
+.code-block pre code{font-family:var(--font-alt)}
+
+/* Typing indicator */
 .chat-typing{
   display:flex;gap:4px;padding:10px 14px;
   background:var(--card);border:var(--border-width) solid var(--border);
@@ -497,11 +607,10 @@ input::placeholder{color:var(--muted)}
 @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
 
 .chat-input-area{
-  padding:12px 14px;
+  padding:12px 0;
   border-top:var(--border-width) solid var(--border);
-  background:color-mix(in srgb,var(--bg2) 50%,transparent);
-  border-radius:0 0 var(--radius) var(--radius);
   display:flex;flex-direction:column;gap:8px;
+  flex-shrink:0;
 }
 .chat-attachment-preview{
   display:none;align-items:center;gap:10px;
@@ -548,7 +657,7 @@ input::placeholder{color:var(--muted)}
 .chat-send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 /* ============================================================
-   FOOTER
+   FOOTER (tidak dipakai di chat full screen)
    ============================================================ */
 footer{
   text-align:center;padding:32px 20px;
@@ -611,7 +720,7 @@ footer .grad-text{font-weight:700}
    TOAST
    ============================================================ */
 .toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);
+  position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(100px);
   z-index:200;padding:11px 20px;border-radius:11px;
   background:var(--bg2);border:var(--border-width) solid var(--border);
   box-shadow:0 8px 32px rgba(0,0,0,.5);
@@ -629,14 +738,15 @@ footer .grad-text{font-weight:700}
   .card{padding:18px}
   .result-thumb{width:100%;height:200px}
   .hero{padding:40px 0 22px}
-  .nav-link{padding:6px 10px;font-size:.74rem}
   .portfolio-grid{grid-template-columns:1fr}
   .color-grid{grid-template-columns:1fr}
   .yt-thumb-wrap{width:100px;height:58px}
   .video-item img{width:54px;height:78px}
   .sp-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-  .chat-wrapper{height:calc(100vh - 180px)}
   .chat-msg{max-width:94%}
+  .chat-wrapper{padding:0 14px}
+  .sp-player{flex-direction:column;align-items:stretch}
+  .sp-player-audio{max-width:100%}
 }
 @media(max-width:420px){
   .sp-grid{grid-template-columns:repeat(2,1fr)}
@@ -651,9 +761,9 @@ footer .grad-text{font-weight:700}
 <div class="orb orb3"></div>
 
 <!-- ============================================================
-     NAVBAR
+     TOP BRAND BAR
      ============================================================ -->
-<nav class="navbar">
+<header class="topbar">
   <div class="brand" id="brandHome">
     <svg class="logo" viewBox="0 0 48 48" fill="none">
       <defs>
@@ -680,16 +790,8 @@ footer .grad-text{font-weight:700}
     </svg>
     <span class="grad-text">Ardevf</span>
   </div>
-  <div class="nav-links">
-    <button class="nav-link active" data-page="portfolio">Portofolio</button>
-    <button class="nav-link" data-page="downloader">TikTok</button>
-    <button class="nav-link" data-page="youtube">YouTube</button>
-    <button class="nav-link" data-page="ytdownload">YT Download</button>
-    <button class="nav-link" data-page="spotify">Spotify</button>
-    <button class="nav-link" data-page="aichat">Ardevf.AI</button>
-    <button class="settings-btn" id="settingsBtn" aria-label="Pengaturan">⚙️</button>
-  </div>
-</nav>
+  <button class="settings-btn" id="settingsBtn" aria-label="Pengaturan">⚙️</button>
+</header>
 
 <main>
   <!-- ============================================================
@@ -854,7 +956,7 @@ footer .grad-text{font-weight:700}
     <div class="hero">
       <div class="hero-badge">🎧 Spotify Search & Download</div>
       <h1>Cari Musik <span class="grad-text">Spotify</span></h1>
-      <p>Ketik judul lagu atau nama artis, lalu unduh track langsung dari web ini.</p>
+      <p>Ketik judul lagu atau nama artis, dengarkan langsung di web, atau unduh track-nya.</p>
     </div>
 
     <section class="card spotify-section">
@@ -876,20 +978,27 @@ footer .grad-text{font-weight:700}
       </div>
 
       <div class="sp-grid" id="spResults"></div>
+
+      <!-- Mini player -->
+      <div class="sp-player" id="spPlayer">
+        <div class="sp-player-cover"><img id="spPlayerCover" alt="cover"></div>
+        <div class="sp-player-info">
+          <div class="sp-player-title" id="spPlayerTitle">—</div>
+          <div class="sp-player-artist" id="spPlayerArtist">—</div>
+        </div>
+        <div class="sp-player-audio">
+          <audio id="spPlayerAudio" controls></audio>
+        </div>
+        <button class="sp-player-close" id="spPlayerClose" title="Tutup player">✕</button>
+      </div>
     </section>
   </section>
 
   <!-- ============================================================
-       PAGE 6: AI CHAT (Ardevf.AI)
+       PAGE 6: AI CHAT (FULL SCREEN)
        ============================================================ -->
   <section class="page" id="page-aichat">
-    <div class="hero">
-      <div class="hero-badge">🤖 Ardevf.AI · GPT-4o-mini</div>
-      <h1>Chat dengan <span class="grad-text">Ardevf.AI</span></h1>
-      <p>Tanya apa saja, kirim gambar atau video, dan dapatkan respons cerdas secara langsung.</p>
-    </div>
-
-    <div class="card chat-wrapper">
+    <div class="chat-wrapper">
       <div class="chat-header">
         <div class="chat-avatar">🤖</div>
         <div class="chat-header-info">
@@ -901,7 +1010,7 @@ footer .grad-text{font-weight:700}
       <div class="chat-body" id="chatBody">
         <div class="chat-msg ai">
           <div class="msg-avatar">🤖</div>
-          <div class="bubble">Halo! Saya Ardevf.AI. Ada yang bisa saya bantu hari ini? Anda juga bisa mengirim gambar atau video untuk saya analisis.</div>
+          <div class="bubble">Halo! Saya Ardevf.AI. Ada yang bisa saya bantu hari ini? Anda juga bisa mengirim gambar atau video, dan saya akan memisahkan kode dari teks biasa agar mudah disalin.</div>
         </div>
       </div>
 
@@ -925,6 +1034,36 @@ footer .grad-text{font-weight:700}
 <footer>
   © 2026 <span class="grad-text">Ardevf</span> — Multi Downloader & AI. Hormati hak cipta kreator.
 </footer>
+
+<!-- ============================================================
+     BOTTOM NAVIGATION
+     ============================================================ -->
+<nav class="bottom-nav">
+  <button class="nav-link active" data-page="portfolio">
+    <span class="nav-icon">🏠</span>
+    <span>Portofolio</span>
+  </button>
+  <button class="nav-link" data-page="downloader">
+    <span class="nav-icon">🎵</span>
+    <span>TikTok</span>
+  </button>
+  <button class="nav-link" data-page="youtube">
+    <span class="nav-icon">🔍</span>
+    <span>YouTube</span>
+  </button>
+  <button class="nav-link" data-page="ytdownload">
+    <span class="nav-icon">⬇</span>
+    <span>YT DL</span>
+  </button>
+  <button class="nav-link" data-page="spotify">
+    <span class="nav-icon">🎧</span>
+    <span>Spotify</span>
+  </button>
+  <button class="nav-link" data-page="aichat">
+    <span class="nav-icon">🤖</span>
+    <span>AI</span>
+  </button>
+</nav>
 
 <!-- ============================================================
      MODAL PENGATURAN
@@ -982,7 +1121,7 @@ const API_AI_CHAT   = 'https://apiii-xrina.my.id/ai/chatgpt?text=';
 /* ============================================================
    PAGE NAVIGATION
    ============================================================ */
-const navLinks = document.querySelectorAll('.nav-link');
+const navLinks = document.querySelectorAll('.bottom-nav .nav-link');
 const pages = document.querySelectorAll('.page');
 
 function showPage(name){
@@ -1115,6 +1254,25 @@ function escapeHtml(str){
 }
 function isValidTikTokURL(url){ return /tiktok\.com|vm\.tiktok|vt\.tiktok/i.test(url); }
 function isValidYouTubeURL(url){ return /youtube\.com|youtu\.be/i.test(url); }
+function sanitizeFilename(name){
+  return String(name || 'ardevf').replace(/[^\w\-]+/g, '_').slice(0, 60);
+}
+/* Fetch dengan timeout & error handling lebih baik */
+async function safeFetch(url, timeoutMs=15000){
+  const controller = new AbortController();
+  const timer = setTimeout(()=> controller.abort(), timeoutMs);
+  try{
+    const res = await fetch(url, { signal: controller.signal, mode:'cors' });
+    clearTimeout(timer);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }catch(err){
+    clearTimeout(timer);
+    if(err.name === 'AbortError') throw new Error('Timeout — server tidak merespons');
+    if(/Failed to fetch/i.test(err.message)) throw new Error('Tidak dapat terhubung ke server (CORS/network)');
+    throw err;
+  }
+}
 
 /* ============================================================
    TIKTOK DOWNLOADER
@@ -1138,8 +1296,7 @@ async function handleTikTokDownload(){
   document.getElementById('loadingText').textContent = 'Mengambil data...';
 
   try{
-    const res  = await fetch(API_TT_DL + encodeURIComponent(url));
-    const json = await res.json();
+    const json = await safeFetch(API_TT_DL + encodeURIComponent(url));
     if(!json.status || !json.data) throw new Error('API tidak mengembalikan data valid');
     renderTikTokResult(json.data);
     showToast('Berhasil mengambil data!');
@@ -1235,8 +1392,7 @@ async function handleTikTokSearch(){
   searchLoading.classList.add('active');
 
   try{
-    const res  = await fetch(API_TT_SEARCH + encodeURIComponent(q));
-    const json = await res.json();
+    const json = await safeFetch(API_TT_SEARCH + encodeURIComponent(q));
     if(!json.status || !Array.isArray(json.data)) throw new Error('API pencarian tidak mengembalikan data');
     renderTikTokSearch(json.data);
     if(json.data.length === 0) showToast('Tidak ada hasil untuk "' + q + '"');
@@ -1301,8 +1457,7 @@ async function handleYouTubeSearch(){
   ytSearchLoading.classList.add('active');
 
   try{
-    const res  = await fetch(API_YT_SEARCH + encodeURIComponent(q));
-    const json = await res.json();
+    const json = await safeFetch(API_YT_SEARCH + encodeURIComponent(q));
     if(!json.status || !Array.isArray(json.data)) throw new Error('API pencarian tidak mengembalikan data');
     renderYouTubeSearch(json.data);
     if(json.data.length === 0) showToast('Tidak ada hasil untuk "' + q + '"');
@@ -1378,8 +1533,7 @@ async function handleYouTubeDownload(){
   document.getElementById('ytDownloadLoadingText').textContent = 'Mengambil data...';
 
   try{
-    const res  = await fetch(API_YT_DL + encodeURIComponent(url));
-    const json = await res.json();
+    const json = await safeFetch(API_YT_DL + encodeURIComponent(url));
     if(!json.status && !json.data) throw new Error('API tidak mengembalikan data valid');
     renderYouTubeDownload(json);
     showToast('Berhasil mengambil data!');
@@ -1466,7 +1620,7 @@ function renderYouTubeDownload(json){
 }
 
 /* ============================================================
-   SPOTIFY SEARCH & DOWNLOAD
+   SPOTIFY SEARCH & DOWNLOAD (diperbaiki)
    ============================================================ */
 const spSearchInput   = document.getElementById('spSearchInput');
 const spSearchBtn     = document.getElementById('spSearchBtn');
@@ -1474,6 +1628,12 @@ const spSearchLoading = document.getElementById('spSearchLoading');
 const spResults       = document.getElementById('spResults');
 const spTabs          = document.getElementById('spTabs');
 const spTabButtons    = document.querySelectorAll('.sp-tab');
+const spPlayer        = document.getElementById('spPlayer');
+const spPlayerAudio   = document.getElementById('spPlayerAudio');
+const spPlayerCover   = document.getElementById('spPlayerCover');
+const spPlayerTitle   = document.getElementById('spPlayerTitle');
+const spPlayerArtist  = document.getElementById('spPlayerArtist');
+const spPlayerClose   = document.getElementById('spPlayerClose');
 
 let spData = { tracks:[], artists:[], albums:[], playlists:[] };
 let spActiveTab = 'tracks';
@@ -1489,6 +1649,12 @@ spTabButtons.forEach(btn=>{
   });
 });
 
+spPlayerClose.addEventListener('click', ()=>{
+  spPlayerAudio.pause();
+  spPlayerAudio.src = '';
+  spPlayer.classList.remove('active');
+});
+
 async function handleSpotifySearch(){
   const q = spSearchInput.value.trim();
   if(!q){ showToast('Masukkan kata kunci pencarian', true); return; }
@@ -1499,8 +1665,7 @@ async function handleSpotifySearch(){
   spSearchLoading.classList.add('active');
 
   try{
-    const res  = await fetch(API_SP_SEARCH + encodeURIComponent(q));
-    const json = await res.json();
+    const json = await safeFetch(API_SP_SEARCH + encodeURIComponent(q));
     if(!json.status || !json.data) throw new Error('API pencarian tidak mengembalikan data');
 
     spData = {
@@ -1515,7 +1680,6 @@ async function handleSpotifySearch(){
     document.getElementById('cntAlbums').textContent = spData.albums.length;
     document.getElementById('cntPlaylists').textContent = spData.playlists.length;
 
-    /* pilih tab pertama yang ada isinya */
     if(spData.tracks.length > 0) spActiveTab = 'tracks';
     else if(spData.artists.length > 0) spActiveTab = 'artists';
     else if(spData.albums.length > 0) spActiveTab = 'albums';
@@ -1552,7 +1716,6 @@ function renderSpotifyTab(){
     const uri    = item.uri || '';
     const id     = item.id || '';
 
-    /* artist names: array atau string */
     let sub = '';
     if(Array.isArray(item.artists)){
       sub = item.artists.map(a=> a.name || '').filter(Boolean).join(', ');
@@ -1562,19 +1725,11 @@ function renderSpotifyTab(){
 
     const verified = item.verified === true;
 
-    /* badge tipe */
     let typeLabel = '';
     if(spActiveTab === 'tracks') typeLabel = 'Track';
     else if(spActiveTab === 'artists') typeLabel = 'Artist';
     else if(spActiveTab === 'albums') typeLabel = 'Album';
     else if(spActiveTab === 'playlists') typeLabel = 'Playlist';
-
-    /* Link download: pakai spotify-dl dengan url = uri atau open.spotify link */
-    let spotifyUrl = uri;
-    if(uri && uri.startsWith('spotify:')){
-      /* biarkan API yang handle uri; kirim uri langsung */
-      spotifyUrl = uri;
-    }
 
     const card = document.createElement('div');
     card.className = 'sp-card';
@@ -1589,25 +1744,83 @@ function renderSpotifyTab(){
         <div class="sp-card-title">${escapeHtml(name)}</div>
         ${sub ? `<div class="sp-card-sub">${escapeHtml(sub)}</div>` : ''}
       </div>
-      <button class="sp-card-dl">⬇ Download</button>
+      <div class="sp-card-actions">
+        <button class="sp-card-play" data-play>▶ Play</button>
+        <button class="sp-card-dl" data-dl>⬇ DL</button>
+      </div>
     `;
 
-    const dlBtn = card.querySelector('.sp-card-dl');
-    dlBtn.addEventListener('click', async e=>{
+    const playBtn = card.querySelector('[data-play]');
+    const dlBtn   = card.querySelector('[data-dl]');
+
+    playBtn.addEventListener('click', async e=>{
       e.stopPropagation();
-      await downloadSpotify(spotifyUrl, name, dlBtn);
+      await playSpotify(uri, name, sub, poster, playBtn);
     });
 
-    /* klik kartu → isi otomatis link download */
-    card.addEventListener('click', ()=>{
-      /* buka modal atau langsung download? langsung download */
-      downloadSpotify(spotifyUrl, name, dlBtn);
+    dlBtn.addEventListener('click', async e=>{
+      e.stopPropagation();
+      await downloadSpotify(uri, name, dlBtn);
     });
 
     spResults.appendChild(card);
   });
 }
 
+/* ============================================================
+   PLAY SPOTIFY — dengarkan langsung di web
+   ============================================================ */
+async function playSpotify(spotifyUrl, name, artist, poster, btnEl){
+  if(!spotifyUrl){
+    showToast('URL Spotify tidak tersedia', true);
+    return;
+  }
+  btnEl.disabled = true;
+  const originalText = btnEl.textContent;
+  btnEl.textContent = '⏳...';
+
+  try{
+    /* gunakan endpoint download spotify-dl untuk mendapatkan audio url */
+    const json = await safeFetch(API_SP_DL + encodeURIComponent(spotifyUrl), 20000);
+    const data = json.data || json;
+
+    let audioUrl = '';
+    if(typeof data === 'string' && /^https?:\/\//.test(data)) audioUrl = data;
+    else if(data && typeof data === 'object'){
+      audioUrl = data.url || data.download_url || data.dl_url || data.link || data.audio || data.video || '';
+      if(!audioUrl && Array.isArray(data.medias) && data.medias.length > 0){
+        const first = data.medias[0];
+        audioUrl = first.url || first.proxy_url || first.link || '';
+      }
+    }
+
+    if(!audioUrl){
+      showToast('Tidak ada audio yang bisa diputar', true);
+      btnEl.disabled = false;
+      btnEl.textContent = originalText;
+      return;
+    }
+
+    /* set player */
+    spPlayerCover.src = poster || '';
+    spPlayerTitle.textContent = name || '—';
+    spPlayerArtist.textContent = artist || '—';
+    spPlayerAudio.src = audioUrl;
+    spPlayer.classList.add('active');
+    try{ await spPlayerAudio.play(); }catch(e){ /* autoplay diblokir, user klik play manual */ }
+    showToast('Memutar: ' + name);
+  }catch(err){
+    console.error(err);
+    showToast('Gagal memutar: ' + (err.message || 'Coba lagi'), true);
+  }finally{
+    btnEl.disabled = false;
+    btnEl.textContent = originalText;
+  }
+}
+
+/* ============================================================
+   DOWNLOAD SPOTIFY — diperbaiki agar tidak Failed to fetch
+   ============================================================ */
 async function downloadSpotify(spotifyUrl, name, btnEl){
   if(!spotifyUrl){
     showToast('URL Spotify tidak tersedia', true);
@@ -1615,19 +1828,17 @@ async function downloadSpotify(spotifyUrl, name, btnEl){
   }
   btnEl.disabled = true;
   const originalText = btnEl.textContent;
-  btnEl.textContent = '⏳ Mengambil...';
+  btnEl.textContent = '⏳';
 
   try{
-    const res  = await fetch(API_SP_DL + encodeURIComponent(spotifyUrl));
-    const json = await res.json();
+    /* Coba fetch dengan timeout lebih panjang */
+    const json = await safeFetch(API_SP_DL + encodeURIComponent(spotifyUrl), 30000);
 
-    /* cari URL download dari respons */
     const data = json.data || json;
     let dlUrl = '';
-    if(typeof data === 'string') dlUrl = data;
+    if(typeof data === 'string' && /^https?:\/\//.test(data)) dlUrl = data;
     else if(data && typeof data === 'object'){
       dlUrl = data.url || data.download_url || data.dl_url || data.link || data.audio || data.video || '';
-      /* cek medias[] */
       if(!dlUrl && Array.isArray(data.medias) && data.medias.length > 0){
         const first = data.medias[0];
         dlUrl = first.url || first.proxy_url || first.link || '';
@@ -1635,14 +1846,13 @@ async function downloadSpotify(spotifyUrl, name, btnEl){
     }
 
     if(!dlUrl){
-      /* fallback: kalau tidak ada URL, buka spotifyUrl */
       showToast('API tidak mengembalikan link download', true);
       btnEl.disabled = false;
       btnEl.textContent = originalText;
       return;
     }
 
-    /* trigger download di tab yang sama */
+    /* trigger download */
     const a = document.createElement('a');
     a.href = dlUrl;
     a.download = sanitizeFilename(name) + '.mp3';
@@ -1653,19 +1863,15 @@ async function downloadSpotify(spotifyUrl, name, btnEl){
     showToast('Download dimulai: ' + name);
   }catch(err){
     console.error(err);
-    showToast('Gagal: ' + (err.message || 'Coba lagi'), true);
+    showToast('Gagal download: ' + (err.message || 'Coba lagi'), true);
   }finally{
     btnEl.disabled = false;
     btnEl.textContent = originalText;
   }
 }
 
-function sanitizeFilename(name){
-  return String(name || 'ardevf').replace(/[^\w\-]+/g, '_').slice(0, 60);
-}
-
 /* ============================================================
-   AI CHAT — Ardevf.AI
+   AI CHAT — Ardevf.AI (full screen + code separation)
    ============================================================ */
 const chatBody       = document.getElementById('chatBody');
 const chatInput      = document.getElementById('chatInput');
@@ -1735,8 +1941,7 @@ async function sendChatMessage(){
 
   try{
     const query = text || (attachment ? '[media]' : '');
-    const res = await fetch(API_AI_CHAT + encodeURIComponent(query));
-    const json = await res.json();
+    const json = await safeFetch(API_AI_CHAT + encodeURIComponent(query), 30000);
 
     typingEl.remove();
 
@@ -1752,6 +1957,114 @@ async function sendChatMessage(){
   }
 }
 
+/* ============================================================
+   PARSER KODE DI CHAT
+   Memisahkan teks biasa dan blok kode (``` ... ```)
+   ============================================================ */
+function parseContent(text){
+  const parts = [];
+  const regex = /```(\w*)\n?([\s\S]*?)```/g;
+  let lastIndex = 0;
+  let match;
+
+  while((match = regex.exec(text)) !== null){
+    if(match.index > lastIndex){
+      parts.push({ type:'text', content: text.slice(lastIndex, match.index) });
+    }
+    parts.push({ type:'code', lang: match[1] || 'code', content: match[2].trim() });
+    lastIndex = regex.lastIndex;
+  }
+  if(lastIndex < text.length){
+    parts.push({ type:'text', content: text.slice(lastIndex) });
+  }
+  if(parts.length === 0 && text) parts.push({ type:'text', content: text });
+  return parts;
+}
+
+/* inline code (`...`) */
+function renderTextWithInlineCode(text){
+  const parts = [];
+  const regex = /`([^`]+)`/g;
+  let lastIndex = 0;
+  let match;
+  while((match = regex.exec(text)) !== null){
+    if(match.index > lastIndex){
+      parts.push({ type:'text', content: text.slice(lastIndex, match.index) });
+    }
+    parts.push({ type:'inline-code', content: match[1] });
+    lastIndex = regex.lastIndex;
+  }
+  if(lastIndex < text.length){
+    parts.push({ type:'text', content: text.slice(lastIndex) });
+  }
+  return parts;
+}
+
+function createCodeBlock(lang, code){
+  const block = document.createElement('div');
+  block.className = 'code-block';
+
+  const header = document.createElement('div');
+  header.className = 'code-block-header';
+  header.innerHTML = `<span>${escapeHtml(lang || 'code')}</span>`;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'code-block-copy';
+  copyBtn.textContent = '📋 Copy';
+  copyBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(code);
+      copyBtn.textContent = '✓ Copied';
+      setTimeout(()=> copyBtn.textContent = '📋 Copy', 1500);
+      showToast('Kode disalin ke clipboard');
+    }catch(e){
+      /* fallback */
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('Kode disalin'); }
+      catch(err){ showToast('Gagal menyalin', true); }
+      document.body.removeChild(ta);
+      copyBtn.textContent = '✓ Copied';
+      setTimeout(()=> copyBtn.textContent = '📋 Copy', 1500);
+    }
+  });
+  header.appendChild(copyBtn);
+
+  const pre = document.createElement('pre');
+  const codeEl = document.createElement('code');
+  codeEl.textContent = code;
+  pre.appendChild(codeEl);
+
+  block.appendChild(header);
+  block.appendChild(pre);
+  return block;
+}
+
+function renderMessageContent(bubble, text){
+  const parts = parseContent(text);
+  parts.forEach(part=>{
+    if(part.type === 'code'){
+      bubble.appendChild(createCodeBlock(part.lang, part.content));
+    }else{
+      const textParts = renderTextWithInlineCode(part.content);
+      const wrap = document.createElement('div');
+      textParts.forEach(tp=>{
+        if(tp.type === 'inline-code'){
+          const code = document.createElement('code');
+          code.style.cssText = 'background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;font-family:var(--font-alt);font-size:.82em';
+          code.textContent = tp.content;
+          wrap.appendChild(code);
+        }else{
+          wrap.appendChild(document.createTextNode(tp.content));
+        }
+      });
+      bubble.appendChild(wrap);
+    }
+  });
+}
+
 function addChatMessage(role, text, attachment=null){
   const msg = document.createElement('div');
   msg.className = 'chat-msg ' + role;
@@ -1764,9 +2077,11 @@ function addChatMessage(role, text, attachment=null){
   bubble.className = 'bubble';
 
   if(text){
-    const textNode = document.createElement('div');
-    textNode.textContent = text;
-    bubble.appendChild(textNode);
+    if(role === 'ai'){
+      renderMessageContent(bubble, text);
+    }else{
+      bubble.textContent = text;
+    }
   }
 
   if(attachment){
